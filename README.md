@@ -38,4 +38,5 @@ Replace `USERNAME` and `REPOSITORY` with the GitHub account and repository name.
 - `index.html` — home page
 - `css/custom.css` — site styles
 - `js/main.js` — interactive behavior and inquiry form handling
+- `assets/images/softvisionxr-logo.png` — SOFTVISIONXR header, footer, and browser-tab logo
 - Other root-level HTML files — additional website pages
