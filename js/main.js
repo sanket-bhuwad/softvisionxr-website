@@ -135,22 +135,26 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
       }
 
-      if (form.id === 'projectInquiryForm') {
+      if (form.id === 'projectInquiryForm' || form.dataset.emailSubject) {
+        const isInquiry = form.id === 'projectInquiryForm';
         const status = getFormStatus(form);
         const submitButton = form.querySelector('button[type="submit"]');
         const originalButtonContent = submitButton.innerHTML;
-        status.textContent = 'Sending your inquiry...';
+        status.textContent = isInquiry ? 'Sending your inquiry...' : 'Sending your subscription...';
         submitButton.disabled = true;
         submitButton.textContent = 'Sending...';
 
         try {
+          const formValues = Object.fromEntries(new FormData(form).entries());
+          formValues._subject = formValues._subject || form.dataset.emailSubject || 'Website form submission';
+          formValues._template = formValues._template || 'table';
           const response = await fetch(form.action, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
               'Accept': 'application/json'
             },
-            body: JSON.stringify(Object.fromEntries(new FormData(form).entries()))
+            body: JSON.stringify(formValues)
           });
           const result = await response.json();
           const succeeded = result.success === true || result.success === 'true' || result.ok === true;
@@ -160,12 +164,16 @@ document.addEventListener('DOMContentLoaded', function () {
             throw new Error(message);
           }
 
-          status.textContent = result.message || 'Your inquiry has been sent. We will get back to you soon.';
+          status.textContent = result.message || (isInquiry
+            ? 'Your inquiry has been sent. We will get back to you soon.'
+            : 'Thanks! Your subscription request has been sent to our team.');
           form.reset();
           form.classList.remove('was-validated');
         } catch (error) {
-          console.error('Inquiry email submission failed:', error);
-          status.textContent = 'We could not send your inquiry. Please email ';
+          console.error('Email form submission failed:', error);
+          status.textContent = isInquiry
+            ? 'We could not send your inquiry. Please email '
+            : 'We could not submit your subscription. Please email ';
           const emailLink = document.createElement('a');
           emailLink.href = 'mailto:info@softvisionxr.com';
           emailLink.textContent = 'info@softvisionxr.com';

@@ -29,8 +29,8 @@ Replace `USERNAME` and `REPOSITORY` with the GitHub account and repository name.
 
 ## Forms and third-party services
 
-- Project inquiries are submitted to `info@softvisionxr.com` through FormSubmit.co. The first submission requires confirming the activation email sent to that inbox. FormSubmit.co processes the submitted contact and project details; see its [Privacy Policy](https://formsubmit.co/privacy.pdf).
-- Newsletter forms and blog comments are presentation-only. They need a mailing-list provider or backend before they can collect or store submissions.
+- Project inquiries and newsletter signups are submitted to `info@softvisionxr.com` through FormSubmit.co. The first submission requires confirming the activation email sent to that inbox. FormSubmit.co processes the submitted contact, project, and subscriber details; see its [Privacy Policy](https://formsubmit.co/privacy.pdf).
+- Newsletter signups arrive as email notifications and must be added to a subscriber list and managed manually. This setup does not send campaigns or provide automatic unsubscribe management. Blog comments are presentation-only and need a backend before they can be stored.
 - Bootstrap, Bootstrap Icons, Google Fonts, and Unsplash images load from external services and therefore require an internet connection.
 
 ## Project files
