@@ -88,29 +88,34 @@
         <div class="col-lg-7 reveal">
           <span class="eyebrow">Send a message</span>
           <h2 class="section-title mb-4">Tell us about your project</h2>
-          <form class="needs-validation" id="projectInquiryForm" novalidate>
+          <form class="needs-validation" id="projectInquiryForm" action="https://formsubmit.co/ajax/info@softvisionxr.com" method="POST" novalidate>
+            <input type="hidden" name="_subject" value="New SOFTVISIONXR project inquiry">
+            <input type="hidden" name="_template" value="table">
+            <div style="display:none;" aria-hidden="true">
+              <input type="text" name="_honey" tabindex="-1" autocomplete="off">
+            </div>
             <div class="row g-3">
               <div class="col-md-6">
                 <label class="form-label" for="fullName">Full Name</label>
-                <input type="text" class="form-control" id="fullName" required>
+                <input type="text" class="form-control" id="fullName" name="name" required>
                 <div class="invalid-feedback">Please enter your name.</div>
               </div>
               <div class="col-md-6">
                 <label class="form-label" for="workEmail">Work Email</label>
-                <input type="email" class="form-control" id="workEmail" required>
+                <input type="email" class="form-control" id="workEmail" name="email" required>
                 <div class="invalid-feedback">Please enter a valid email address.</div>
               </div>
               <div class="col-md-6">
                 <label class="form-label" for="phone">Phone / WhatsApp</label>
-                <input type="tel" class="form-control" id="phone" placeholder="+91 98765 43210">
+                <input type="tel" class="form-control" id="phone" name="phone" placeholder="+91 98765 43210">
               </div>
               <div class="col-md-6">
                 <label class="form-label" for="companyName">Company</label>
-                <input type="text" class="form-control" id="companyName">
+                <input type="text" class="form-control" id="companyName" name="company">
               </div>
               <div class="col-md-6">
                 <label class="form-label" for="budget">Estimated Budget</label>
-                <select class="form-select" id="budget" required>
+                <select class="form-select" id="budget" name="budget" required>
                   <option value="" selected disabled>Select a range</option>
                   <option>Under ₹50,000</option>
                   <option>₹50,000 – ₹1,50,000</option>
@@ -121,7 +126,7 @@
               </div>
               <div class="col-md-6">
                 <label class="form-label" for="timeline">Expected Timeline</label>
-                <select class="form-select" id="timeline" required>
+                <select class="form-select" id="timeline" name="timeline" required>
                   <option value="" selected disabled>Select a timeline</option>
                   <option>As soon as possible</option>
                   <option>Within 1 month</option>
@@ -133,11 +138,11 @@
               </div>
               <div class="col-md-6">
                 <label class="form-label" for="callDate">Preferred Call Date <span class="text-slate-light">(optional)</span></label>
-                <input type="date" class="form-control" id="callDate">
+                <input type="date" class="form-control" id="callDate" name="preferred_call_date">
               </div>
               <div class="col-md-6">
                 <label class="form-label" for="callTime">Preferred Call Time (IST) <span class="text-slate-light">(optional)</span></label>
-                <select class="form-select" id="callTime">
+                <select class="form-select" id="callTime" name="preferred_call_time">
                   <option value="" selected disabled>Select a time</option>
                   <option>9:00 AM – 11:00 AM</option>
                   <option>11:00 AM – 1:00 PM</option>
@@ -147,7 +152,7 @@
               </div>
               <div class="col-12">
                 <label class="form-label" for="service">Service Needed</label>
-                <select class="form-select" id="service" required>
+                <select class="form-select" id="service" name="service" required>
                   <option value="" selected disabled>Select a service</option>
                   <option>Product Strategy</option>
                   <option>UI/UX Design</option>
@@ -163,20 +168,23 @@
               </div>
               <div class="col-12">
                 <label class="form-label" for="message">Project Details</label>
-                <textarea class="form-control" id="message" rows="5" placeholder="Describe the problem, target users, required features and where you are in the process." required></textarea>
+                <textarea class="form-control" id="message" name="project_details" rows="5" placeholder="Describe the problem, target users, required features and where you are in the process." required></textarea>
                 <div class="invalid-feedback">Please share a few details about your project.</div>
               </div>
               <div class="col-12">
                 <div class="form-check">
-                  <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                  <input class="form-check-input" type="checkbox" id="agreeTerms" name="consent" value="yes" required>
                   <label class="form-check-label small text-slate" for="agreeTerms">
-                    I agree to the <a href="#" class="text-primary-custom">Privacy Policy</a> and consent to being contacted about my inquiry.
+                    I consent to SOFTVISIONXR using these details to respond to my inquiry. FormSubmit.co will process this submission; see its <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer" class="text-primary-custom">Privacy Policy</a>.
                   </label>
                   <div class="invalid-feedback">You must agree before submitting.</div>
                 </div>
               </div>
               <div class="col-12">
                 <button type="submit" class="btn btn-primary btn-lg-custom">Send Message <i class="bi bi-send ms-1"></i></button>
+              </div>
+              <div class="col-12">
+                <p class="form-status text-slate small mt-2 mb-0" role="status" aria-live="polite"></p>
               </div>
             </div>
           </form>

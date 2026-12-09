@@ -29,7 +29,7 @@ Replace `USERNAME` and `REPOSITORY` with the GitHub account and repository name.
 
 ## Forms and third-party services
 
-- The project inquiry form opens WhatsApp with the submitted details. Its WhatsApp number is configured in `js/main.js`; verify that number before publishing.
+- Project inquiries are submitted to `info@softvisionxr.com` through FormSubmit.co. The first submission requires confirming the activation email sent to that inbox. FormSubmit.co processes the submitted contact and project details; see its [Privacy Policy](https://formsubmit.co/privacy.pdf).
 - Newsletter forms and blog comments are presentation-only. They need a mailing-list provider or backend before they can collect or store submissions.
 - Bootstrap, Bootstrap Icons, Google Fonts, and Unsplash images load from external services and therefore require an internet connection.
 

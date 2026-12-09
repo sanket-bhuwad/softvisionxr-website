@@ -113,47 +113,76 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   /* ---------- Bootstrap form validation UI ---------- */
+  const getFormStatus = (form) => {
+    let status = form.querySelector('.form-status');
+    if (!status) {
+      status = document.createElement('p');
+      status.className = 'form-status text-slate small mt-2';
+      status.setAttribute('role', 'status');
+      status.setAttribute('aria-live', 'polite');
+      form.insertAdjacentElement('afterend', status);
+    }
+    return status;
+  };
+
   document.querySelectorAll('.needs-validation').forEach(form => {
-    form.addEventListener('submit', function (e) {
-      if (!form.checkValidity()) {
-        e.preventDefault();
-        e.stopPropagation();
-      } else {
-        e.preventDefault();
-        if (form.id === 'projectInquiryForm') {
-          const body = [
-            'Name: ' + (document.getElementById('fullName')?.value || ''),
-            'Email: ' + (document.getElementById('workEmail')?.value || ''),
-            'Phone / WhatsApp: ' + (document.getElementById('phone')?.value || ''),
-            'Company: ' + (document.getElementById('companyName')?.value || ''),
-            'Budget: ' + (document.getElementById('budget')?.value || ''),
-            'Timeline: ' + (document.getElementById('timeline')?.value || ''),
-            'Service: ' + (document.getElementById('service')?.value || ''),
-            'Preferred call date: ' + (document.getElementById('callDate')?.value || ''),
-            'Preferred call time (IST): ' + (document.getElementById('callTime')?.value || ''),
-            '',
-            'Project details:',
-            document.getElementById('message')?.value || ''
-          ].join('\n');
-          const whatsappUrl = 'https://wa.me/918108362962?text=' +
-            encodeURIComponent('New SOFTVISIONXR project inquiry\n\n' + body);
-          window.location.assign(whatsappUrl);
-          return;
-        }
-        let status = form.nextElementSibling;
-        if (!status || !status.classList.contains('form-status')) {
-          status = document.createElement('p');
-          status.className = 'form-status text-slate small mt-2';
-          status.setAttribute('role', 'status');
-          form.insertAdjacentElement('afterend', status);
-        }
-        status.textContent = 'This form is not connected yet. Please email ';
-        const emailLink = document.createElement('a');
-        emailLink.href = 'mailto:info@softvisionxr.com';
-        emailLink.textContent = 'info@softvisionxr.com';
-        status.append(emailLink, ' for assistance.');
-      }
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
       form.classList.add('was-validated');
+
+      if (!form.checkValidity()) {
+        e.stopPropagation();
+        return;
+      }
+
+      if (form.id === 'projectInquiryForm') {
+        const status = getFormStatus(form);
+        const submitButton = form.querySelector('button[type="submit"]');
+        const originalButtonContent = submitButton.innerHTML;
+        status.textContent = 'Sending your inquiry...';
+        submitButton.disabled = true;
+        submitButton.textContent = 'Sending...';
+
+        try {
+          const response = await fetch(form.action, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(Object.fromEntries(new FormData(form).entries()))
+          });
+          const result = await response.json();
+          const succeeded = result.success === true || result.success === 'true' || result.ok === true;
+
+          if (!response.ok || !succeeded) {
+            const message = result.error?.message || result.message || 'The email service did not accept the inquiry.';
+            throw new Error(message);
+          }
+
+          status.textContent = result.message || 'Your inquiry has been sent. We will get back to you soon.';
+          form.reset();
+          form.classList.remove('was-validated');
+        } catch (error) {
+          console.error('Inquiry email submission failed:', error);
+          status.textContent = 'We could not send your inquiry. Please email ';
+          const emailLink = document.createElement('a');
+          emailLink.href = 'mailto:info@softvisionxr.com';
+          emailLink.textContent = 'info@softvisionxr.com';
+          status.append(emailLink, ' directly.');
+        } finally {
+          submitButton.disabled = false;
+          submitButton.innerHTML = originalButtonContent;
+        }
+        return;
+      }
+
+      const status = getFormStatus(form);
+      status.textContent = 'This form is not connected yet. Please email ';
+      const emailLink = document.createElement('a');
+      emailLink.href = 'mailto:info@softvisionxr.com';
+      emailLink.textContent = 'info@softvisionxr.com';
+      status.append(emailLink, ' for assistance.');
     }, false);
   });
 
